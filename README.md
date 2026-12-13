@@ -173,7 +173,6 @@ to be exported on the CLI:
 | API                        | URL                      | Environment  |
 |----------------------------|--------------------------|--------------|
 | `RetailMedia.Ingest.Api`   | `http://localhost:5000`  | Development  |
-| `RetailMedia.Insights.Api` | `http://localhost:5100`  | Development  |
 
 ### Insights API (GET / read plane) — dummy data mode
 
