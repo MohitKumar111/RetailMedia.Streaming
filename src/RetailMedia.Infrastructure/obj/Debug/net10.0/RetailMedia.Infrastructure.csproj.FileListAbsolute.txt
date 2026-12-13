@@ -1,0 +1,15 @@
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Infrastructure\bin\Debug\net10.0\RetailMedia.Infrastructure.deps.json
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Infrastructure\bin\Debug\net10.0\RetailMedia.Infrastructure.dll
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Infrastructure\bin\Debug\net10.0\RetailMedia.Infrastructure.pdb
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Infrastructure\bin\Debug\net10.0\RetailMedia.Contracts.dll
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Infrastructure\bin\Debug\net10.0\RetailMedia.Contracts.pdb
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Infrastructure\obj\Debug\net10.0\RetailMedia.Infrastructure.csproj.AssemblyReference.cache
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Infrastructure\obj\Debug\net10.0\RetailMedia.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Infrastructure\obj\Debug\net10.0\RetailMedia.Infrastructure.AssemblyInfoInputs.cache
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Infrastructure\obj\Debug\net10.0\RetailMedia.Infrastructure.AssemblyInfo.cs
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Infrastructure\obj\Debug\net10.0\RetailMedia.Infrastructure.csproj.CoreCompileInputs.cache
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Infrastructure\obj\Debug\net10.0\RetailMe.37561E02.Up2Date
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Infrastructure\obj\Debug\net10.0\RetailMedia.Infrastructure.dll
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Infrastructure\obj\Debug\net10.0\refint\RetailMedia.Infrastructure.dll
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Infrastructure\obj\Debug\net10.0\RetailMedia.Infrastructure.pdb
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Infrastructure\obj\Debug\net10.0\ref\RetailMedia.Infrastructure.dll

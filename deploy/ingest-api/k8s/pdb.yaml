@@ -1,0 +1,11 @@
+# PodDisruptionBudget — keep the write plane online during node drains / upgrades.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: retailmedia-ingest-api
+  namespace: retailmedia-ingest
+spec:
+  minAvailable: 75%
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: retailmedia-ingest-api

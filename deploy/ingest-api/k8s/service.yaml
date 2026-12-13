@@ -1,0 +1,16 @@
+# Cluster-internal Service fronted by Apigee at the edge.
+apiVersion: v1
+kind: Service
+metadata:
+  name: retailmedia-ingest-api
+  namespace: retailmedia-ingest
+  labels:
+    app.kubernetes.io/name: retailmedia-ingest-api
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: retailmedia-ingest-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

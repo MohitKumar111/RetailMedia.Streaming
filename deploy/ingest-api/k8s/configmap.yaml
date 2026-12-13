@@ -1,0 +1,31 @@
+# Non-secret runtime configuration. Mounted into the pod as appsettings.Production.json
+# so .NET's configuration layering picks it up automatically on top of the baked-in file.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: retailmedia-ingest-config
+  namespace: retailmedia-ingest
+data:
+  appsettings.Production.json: |
+    {
+      "Logging": {
+        "LogLevel": { "Default": "Information", "Microsoft.AspNetCore": "Warning" }
+      },
+      "PubSub": {
+        "ProjectId": "retailmedia-prod-euw2",
+        "ImpressionsTopicPrefix": "retail-media-impressions",
+        "ClicksTopicPrefix": "retail-media-clicks",
+        "ClickToBasketTopicPrefix": "retail-media-click-to-basket",
+        "DeadLetterTopic": "retail-media-dlq"
+      },
+      "Auth0": {
+        "Domain": "retailmedia.eu.auth0.com",
+        "Audience": "https://api.retailmedia.example/ingest",
+        "FgaApiUrl": "https://api.eu1.fga.dev",
+        "FgaStoreId": "01HFGA000000000000000RETAIL"
+      },
+      "Firestore": {
+        "ProjectId": "retailmedia-prod-euw2",
+        "TenantsCollection": "tenant_configs"
+      }
+    }

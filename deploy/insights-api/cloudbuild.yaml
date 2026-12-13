@@ -1,0 +1,33 @@
+# Per-microservice Cloud Build pipeline — triggered by a path filter:
+#   src/RetailMedia.Insights.Api/**, src/RetailMedia.Contracts/**,
+#   src/RetailMedia.Infrastructure/**, deploy/insights-api/**
+substitutions:
+  _REGION: europe-west2
+  _REPO: apps
+  _IMAGE: retailmedia-insights-api
+steps:
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -f
+      - deploy/insights-api/Dockerfile
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_IMAGE}:${SHORT_SHA}
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_IMAGE}:latest
+      - .
+  - id: push
+    name: gcr.io/cloud-builders/docker
+    args: [push, --all-tags, "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_IMAGE}"]
+  - id: deploy
+    name: gcr.io/cloud-builders/gke-deploy
+    args:
+      - run
+      - --filename=deploy/insights-api/k8s
+      - --image=${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_IMAGE}:${SHORT_SHA}
+      - --location=${_REGION}
+      - --cluster=retailmedia-euw2
+      - --namespace=retailmedia-insights
+options:
+  logging: CLOUD_LOGGING_ONLY

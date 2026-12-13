@@ -1,0 +1,11 @@
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Contracts\bin\Debug\net10.0\RetailMedia.Contracts.deps.json
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Contracts\bin\Debug\net10.0\RetailMedia.Contracts.dll
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Contracts\bin\Debug\net10.0\RetailMedia.Contracts.pdb
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Contracts\obj\Debug\net10.0\RetailMedia.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Contracts\obj\Debug\net10.0\RetailMedia.Contracts.AssemblyInfoInputs.cache
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Contracts\obj\Debug\net10.0\RetailMedia.Contracts.AssemblyInfo.cs
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Contracts\obj\Debug\net10.0\RetailMedia.Contracts.csproj.CoreCompileInputs.cache
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Contracts\obj\Debug\net10.0\RetailMedia.Contracts.dll
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Contracts\obj\Debug\net10.0\refint\RetailMedia.Contracts.dll
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Contracts\obj\Debug\net10.0\RetailMedia.Contracts.pdb
+C:\My_Docs\Case Study\RetailMedia.Streaming\src\RetailMedia.Contracts\obj\Debug\net10.0\ref\RetailMedia.Contracts.dll

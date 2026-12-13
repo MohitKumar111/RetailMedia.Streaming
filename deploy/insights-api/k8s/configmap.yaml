@@ -1,0 +1,29 @@
+# Non-secret runtime configuration. The ClickHouse password placeholder is substituted
+# from the Secret below via the standard .NET env-var override:
+#   ClickHouse__ConnectionString
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: retailmedia-insights-config
+  namespace: retailmedia-insights
+data:
+  appsettings.Production.json: |
+    {
+      "Logging": {
+        "LogLevel": { "Default": "Information", "Microsoft.AspNetCore": "Warning" }
+      },
+      "ClickHouse": {
+        "Database": "retail_media",
+        "Region": "europe-west2"
+      },
+      "Auth0": {
+        "Domain": "retailmedia.eu.auth0.com",
+        "Audience": "https://api.retailmedia.example/insights",
+        "FgaApiUrl": "https://api.eu1.fga.dev",
+        "FgaStoreId": "01HFGA000000000000000RETAIL"
+      },
+      "Firestore": {
+        "ProjectId": "retailmedia-prod-euw2",
+        "TenantsCollection": "tenant_configs"
+      }
+    }

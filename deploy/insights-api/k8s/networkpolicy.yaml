@@ -1,0 +1,20 @@
+# Allow ingress only from Apigee + the UI/WebApp (BI tools talk to BigQuery directly, not this API).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: retailmedia-insights-api
+  namespace: retailmedia-insights
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: retailmedia-insights-api
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector: { matchLabels: { gateway: apigee } }
+        - namespaceSelector: { matchLabels: { app: retailmedia-webapp } }
+        - namespaceSelector: { matchLabels: { role: monitoring } }
+      ports:
+        - { protocol: TCP, port: 8080 }
+  egress:
+    - {}

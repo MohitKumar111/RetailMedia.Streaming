@@ -1,0 +1,31 @@
+# Aggressive HPA — write plane is latency-sensitive during flash sales.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: retailmedia-ingest-api
+  namespace: retailmedia-ingest
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: retailmedia-ingest-api
+  minReplicas: 6
+  maxReplicas: 80
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 10
+      policies:
+        - { type: Percent, value: 100, periodSeconds: 15 }
+    scaleDown:
+      stabilizationWindowSeconds: 120
+      policies:
+        - { type: Percent, value: 25, periodSeconds: 60 }
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 65 }
+    - type: Resource
+      resource:
+        name: memory
+        target: { type: Utilization, averageUtilization: 75 }

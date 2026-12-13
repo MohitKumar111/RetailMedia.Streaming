@@ -1,0 +1,6 @@
+{
+  "RetailMedia.Contracts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\My_Docs\\Case Study\\RetailMedia.Streaming\\src\\RetailMedia.Contracts",
+  "RetailMedia.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\My_Docs\\Case Study\\RetailMedia.Streaming\\src\\RetailMedia.Infrastructure",
+  "RetailMedia.Ingest.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\My_Docs\\Case Study\\RetailMedia.Streaming\\src\\RetailMedia.Ingest.Api",
+  "RetailMedia.Insights.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\My_Docs\\Case Study\\RetailMedia.Streaming\\src\\RetailMedia.Insights.Api"
+}

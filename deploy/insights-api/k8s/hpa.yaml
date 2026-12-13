@@ -1,0 +1,27 @@
+# Scales on query concurrency & CPU — dashboards are bursty but less extreme than ingest.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: retailmedia-insights-api
+  namespace: retailmedia-insights
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: retailmedia-insights-api
+  minReplicas: 4
+  maxReplicas: 40
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 15
+      policies:
+        - { type: Percent, value: 50, periodSeconds: 20 }
+    scaleDown:
+      stabilizationWindowSeconds: 180
+      policies:
+        - { type: Percent, value: 20, periodSeconds: 60 }
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 70 }

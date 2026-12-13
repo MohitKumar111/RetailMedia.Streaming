@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: retailmedia-insights
+  labels:
+    app.kubernetes.io/name: retailmedia-insights-api
+    app.kubernetes.io/part-of: retailmedia
+    plane: read

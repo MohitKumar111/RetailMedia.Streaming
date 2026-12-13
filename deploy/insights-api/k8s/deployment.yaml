@@ -1,0 +1,85 @@
+# Independent Deployment of the read-plane microservice.
+# Pinned to the "insights-pool" node pool so dashboard concurrency scales independently
+# from event ingestion bursts.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: retailmedia-insights-api
+  namespace: retailmedia-insights
+  labels:
+    app.kubernetes.io/name: retailmedia-insights-api
+    app.kubernetes.io/component: api
+    plane: read
+spec:
+  replicas: 4
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 25%, maxUnavailable: 0 }
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: retailmedia-insights-api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: retailmedia-insights-api
+        plane: read
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: retailmedia-insights-sa
+      automountServiceAccountToken: true
+      nodeSelector:
+        cloud.google.com/gke-nodepool: insights-pool
+      tolerations:
+        - { key: workload, operator: Equal, value: insights, effect: NoSchedule }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: { app.kubernetes.io/name: retailmedia-insights-api }
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: api
+          image: europe-west2-docker.pkg.dev/retailmedia-prod-euw2/apps/retailmedia-insights-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - { name: http, containerPort: 8080 }
+          env:
+            - { name: ASPNETCORE_ENVIRONMENT, value: Production }
+            - { name: ASPNETCORE_URLS, value: "http://+:8080" }
+          envFrom:
+            - secretRef: { name: retailmedia-insights-secrets }
+          volumeMounts:
+            - name: config
+              mountPath: /app/appsettings.Production.json
+              subPath: appsettings.Production.json
+              readOnly: true
+          resources:
+            requests: { cpu: "500m", memory: "512Mi" }
+            limits:   { cpu: "2",    memory: "1Gi" }
+          startupProbe:
+            httpGet: { path: /health/live, port: http }
+            failureThreshold: 30
+            periodSeconds: 2
+          readinessProbe:
+            httpGet: { path: /health/ready, port: http }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 15
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+      volumes:
+        - name: config
+          configMap:
+            name: retailmedia-insights-config
+            items:
+              - { key: appsettings.Production.json, path: appsettings.Production.json }

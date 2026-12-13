@@ -1,0 +1,9 @@
+# Dedicated namespace keeps RBAC, quotas and NetworkPolicies scoped per microservice.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: retailmedia-ingest
+  labels:
+    app.kubernetes.io/name: retailmedia-ingest-api
+    app.kubernetes.io/part-of: retailmedia
+    plane: write

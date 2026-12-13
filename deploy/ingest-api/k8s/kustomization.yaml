@@ -1,0 +1,24 @@
+# kubectl apply -k deploy/ingest-api/k8s
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: retailmedia-ingest
+
+resources:
+  - namespace.yaml
+  - serviceaccount.yaml
+  - configmap.yaml
+  - secret.yaml
+  - deployment.yaml
+  - service.yaml
+  - hpa.yaml
+  - pdb.yaml
+  - networkpolicy.yaml
+
+commonLabels:
+  app.kubernetes.io/part-of: retailmedia
+  plane: write
+
+images:
+  - name: europe-west2-docker.pkg.dev/retailmedia-prod-euw2/apps/retailmedia-ingest-api
+    newTag: latest

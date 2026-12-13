@@ -1,0 +1,85 @@
+# Independent Deployment of the write-plane microservice.
+# Pinned to the "ingest-pool" node pool so flash-sale write bursts never steal CPU
+# from the read-plane dashboards.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: retailmedia-ingest-api
+  namespace: retailmedia-ingest
+  labels:
+    app.kubernetes.io/name: retailmedia-ingest-api
+    app.kubernetes.io/component: api
+    plane: write
+spec:
+  replicas: 6
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 25%, maxUnavailable: 0 }
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: retailmedia-ingest-api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: retailmedia-ingest-api
+        plane: write
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: retailmedia-ingest-sa
+      automountServiceAccountToken: true
+      nodeSelector:
+        cloud.google.com/gke-nodepool: ingest-pool
+      tolerations:
+        - { key: workload, operator: Equal, value: ingest, effect: NoSchedule }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: { app.kubernetes.io/name: retailmedia-ingest-api }
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: api
+          image: europe-west2-docker.pkg.dev/retailmedia-prod-euw2/apps/retailmedia-ingest-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - { name: http, containerPort: 8080 }
+          env:
+            - { name: ASPNETCORE_ENVIRONMENT, value: Production }
+            - { name: ASPNETCORE_URLS, value: "http://+:8080" }
+          envFrom:
+            - secretRef: { name: retailmedia-ingest-secrets }
+          volumeMounts:
+            - name: config
+              mountPath: /app/appsettings.Production.json
+              subPath: appsettings.Production.json
+              readOnly: true
+          resources:
+            requests: { cpu: "500m", memory: "512Mi" }
+            limits:   { cpu: "2",    memory: "1Gi" }
+          startupProbe:
+            httpGet: { path: /health/live, port: http }
+            failureThreshold: 30
+            periodSeconds: 2
+          readinessProbe:
+            httpGet: { path: /health/ready, port: http }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 15
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+      volumes:
+        - name: config
+          configMap:
+            name: retailmedia-ingest-config
+            items:
+              - { key: appsettings.Production.json, path: appsettings.Production.json }
